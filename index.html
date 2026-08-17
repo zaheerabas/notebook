@@ -1,0 +1,1057 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap');
+
+  :root {
+    --paper: #F3F5F1;
+    --paper-dim: #E8EBE4;
+    --ink: #17241D;
+    --ink-soft: #4A5B50;
+    --line: #D3D9CC;
+    --accent: #2E4CE0;
+    --accent-soft: #E7EAFB;
+    --warn: #B4472A;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+
+  #dr-root {
+    font-family: 'Inter', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 18px 60px;
+  }
+
+  #dr-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: var(--accent);
+    width: 0%;
+    z-index: 50;
+    transition: width 0.08s linear;
+  }
+
+  .dr-wrap { width: 100%; max-width: 560px; }
+
+  .dr-brand {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .dr-brand-mark {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+  .dr-brand-mark span { color: var(--accent); }
+  .dr-tagline {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+
+  .dr-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  textarea.dr-input {
+    width: 100%;
+    min-height: 220px;
+    border: none;
+    outline: none;
+    resize: vertical;
+    font-family: 'Inter', sans-serif;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: transparent;
+  }
+  textarea.dr-input::placeholder { color: #9AA69B; }
+
+  .dr-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--paper-dim);
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+
+  .dr-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 18px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14.5px;
+    cursor: pointer;
+    width: 100%;
+    transition: transform 0.08s ease, opacity 0.15s ease;
+  }
+  .dr-btn:active { transform: scale(0.98); }
+  .dr-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .dr-btn-ghost {
+    background: var(--paper-dim);
+    color: var(--ink);
+  }
+
+  .dr-share-box {
+    display: none;
+    background: var(--accent-soft);
+    border: 1px solid #C4CCF4;
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .dr-share-box.dr-visible { display: block; }
+  .dr-share-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .dr-share-row {
+    display: flex;
+    gap: 8px;
+  }
+  .dr-share-code {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #C4CCF4;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--ink);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .dr-copy-btn {
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0 16px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .dr-divider {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    margin: 22px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .dr-divider::before, .dr-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .dr-code-entry { display: flex; gap: 8px; }
+  .dr-code-entry input {
+    flex: 1;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    outline: none;
+    text-transform: lowercase;
+  }
+  .dr-code-entry input:focus { border-color: var(--accent); }
+  .dr-code-entry button {
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0 18px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  /* Reader view */
+  .dr-reader-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .dr-back {
+    font-size: 13px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .dr-toolbar-controls { display: flex; gap: 6px; }
+  .dr-icon-btn {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .dr-icon-btn.dr-active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .dr-reader-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px 22px;
+  }
+  .dr-reader-meta {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--paper-dim);
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .dr-reader-text {
+    font-size: 17px;
+    line-height: 1.75;
+    word-wrap: break-word;
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+  }
+  .dr-reader-text.dr-large { font-size: 20px; }
+  .dr-reader-text p { margin: 0 0 16px; }
+  .dr-reader-text p:last-child { margin-bottom: 0; }
+  .dr-reader-text h3, .dr-reader-text h4, .dr-reader-text h5 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 22px 0 10px;
+  }
+  .dr-reader-text h3:first-child, .dr-reader-text h4:first-child, .dr-reader-text h5:first-child { margin-top: 0; }
+  .dr-reader-text h3 { font-size: 24px; }
+  .dr-reader-text h4 { font-size: 20px; }
+  .dr-reader-text h5 { font-size: 17px; }
+  .dr-reader-text ul, .dr-reader-text ol {
+    margin: 0 0 16px;
+    padding-left: 24px;
+  }
+  .dr-reader-text li { margin-bottom: 6px; }
+  .dr-reader-text a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    word-break: break-word;
+  }
+  .dr-reader-text blockquote {
+    margin: 0 0 16px;
+    padding: 4px 16px;
+    border-left: 3px solid var(--accent);
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .dr-reader-text code {
+    background: var(--paper-dim);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88em;
+  }
+  .dr-reader-text img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+    margin: 6px 0 16px;
+  }
+  #dr-root.dr-dark .dr-reader-text code { background: #2C3A31; }
+  #dr-root.dr-dark .dr-reader-text blockquote { color: #9FB0A3; }
+  #dr-root.dr-dark {
+    background: #16201A;
+  }
+  #dr-root.dr-dark .dr-reader-card,
+  #dr-root.dr-dark .dr-card { background: #1E2A22; border-color: #2C3A31; }
+  #dr-root.dr-dark .dr-reader-text,
+  #dr-root.dr-dark .dr-brand-mark,
+  #dr-root.dr-dark textarea.dr-input { color: #EDF2EA; }
+  #dr-root.dr-dark .dr-icon-btn { background: #1E2A22; border-color: #2C3A31; color: #EDF2EA; }
+  #dr-root.dr-dark .dr-reader-meta,
+  #dr-root.dr-dark .dr-tagline,
+  #dr-root.dr-dark .dr-back { color: #9FB0A3; }
+
+  .dr-error {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--ink-soft);
+  }
+  .dr-error-code {
+    font-family: 'Fraunces', serif;
+    font-size: 44px;
+    color: var(--warn);
+    margin-bottom: 8px;
+  }
+
+  /* Links sidebar */
+  .dr-links-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 20, 16, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+    z-index: 55;
+  }
+  .dr-links-backdrop.dr-open { opacity: 1; pointer-events: auto; }
+
+  .dr-links-panel {
+    position: fixed;
+    top: 0; right: 0;
+    height: 100%;
+    width: 320px;
+    max-width: 85vw;
+    background: #fff;
+    border-left: 1px solid var(--line);
+    z-index: 60;
+    transform: translateX(100%);
+    transition: transform 0.2s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .dr-links-panel.dr-open { transform: translateX(0); }
+
+  .dr-links-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 18px 14px;
+    border-bottom: 1px solid var(--paper-dim);
+  }
+  .dr-links-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 18px;
+  }
+  .dr-links-close {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+  .dr-links-list {
+    overflow-y: auto;
+    padding: 8px 10px;
+    flex: 1;
+  }
+  .dr-link-item {
+    display: block;
+    padding: 10px 8px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .dr-link-item:hover { background: var(--paper); }
+  .dr-link-item-text {
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 3px;
+  }
+  .dr-link-item-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+  }
+  .dr-link-item-tag {
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .dr-links-empty {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 13.5px;
+  }
+  .dr-badge {
+    position: absolute;
+    top: -5px; right: -5px;
+    background: var(--warn);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 3px;
+  }
+  #dr-root.dr-dark .dr-links-panel { background: #1E2A22; border-color: #2C3A31; }
+  #dr-root.dr-dark .dr-links-header { border-color: #2C3A31; }
+  #dr-root.dr-dark .dr-links-close { background: #1E2A22; border-color: #2C3A31; color: #EDF2EA; }
+  #dr-root.dr-dark .dr-link-item { color: #EDF2EA; }
+  #dr-root.dr-dark .dr-link-item:hover { background: #16201A; }
+  #dr-root.dr-dark .dr-link-item-meta,
+  #dr-root.dr-dark .dr-links-empty { color: #9FB0A3; }
+
+  .dr-status {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    text-align: center;
+    margin-top: 10px;
+    min-height: 16px;
+  }
+
+  .dr-empty-hint {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+
+  /* Tabs */
+  .dr-tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--paper-dim);
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 20px;
+  }
+  .dr-tab {
+    flex: 1;
+    text-align: center;
+    padding: 9px 10px;
+    border-radius: 7px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    user-select: none;
+  }
+  .dr-tab.dr-tab-active {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  /* My Notes list */
+  .dr-note-item {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 15px 16px;
+    margin-bottom: 10px;
+    cursor: pointer;
+  }
+  .dr-note-snippet {
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .dr-note-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .dr-note-meta {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    display: flex;
+    gap: 10px;
+  }
+  .dr-note-actions {
+    display: flex;
+    gap: 6px;
+  }
+  .dr-note-action-btn {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .dr-note-action-btn.dr-danger { color: var(--warn); }
+  #dr-root.dr-dark .dr-note-item { background: #1E2A22; border-color: #2C3A31; }
+  #dr-root.dr-dark .dr-note-snippet { color: #EDF2EA; }
+  #dr-root.dr-dark .dr-note-action-btn { background: #1E2A22; border-color: #2C3A31; color: #9FB0A3; }
+  #dr-root.dr-dark .dr-tabs { background: #16201A; }
+  #dr-root.dr-dark .dr-tab.dr-tab-active { background: #1E2A22; color: #EDF2EA; }
+  #dr-root.dr-dark .dr-tab { color: #9FB0A3; }
+</style>
+
+<div id="dr-progress"></div>
+<div id="dr-root"></div>
+
+<script>
+(function() {
+  const root = document.getElementById('dr-root');
+  const progress = document.getElementById('dr-progress');
+
+  function genCode() {
+    const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+    let out = '';
+    for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+    return out;
+  }
+
+  function estimateReadTime(text) {
+    const words = text.trim().split(/\s+/).filter(Boolean).length;
+    const mins = Math.max(1, Math.round(words / 200));
+    return { words, mins };
+  }
+
+  function escapeHtml(s) {
+    const d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  // Lightweight, safe markdown-ish formatter.
+  // Text is HTML-escaped FIRST, so anything that ends up as a tag below
+  // was generated by this function, not by the pasted content.
+  function inlineFormat(line, linkSink) {
+    const tokens = [];
+    const stash = (html) => {
+      tokens.push(html);
+      return '\u0000' + (tokens.length - 1) + '\u0000';
+    };
+    const record = (url, text, type) => {
+      if (linkSink) linkSink.push({ url, text: text || url, type });
+    };
+
+    // images: ![alt](https://...)
+    line = line.replace(/!\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)/g,
+      (m, alt, url) => { record(url, alt, 'image'); return stash(`<img src="${url}" alt="${alt}" loading="lazy">`); });
+    // markdown links: [text](https://...)
+    line = line.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+      (m, text, url) => { record(url, text, 'link'); return stash(`<a href="${url}" target="_blank" rel="noopener noreferrer nofollow">${text}</a>`); });
+    // bare URLs
+    line = line.replace(/(https?:\/\/[^\s<]+)/g,
+      (m, url) => { record(url, url, 'link'); return stash(`<a href="${url}" target="_blank" rel="noopener noreferrer nofollow">${url}</a>`); });
+    // bold **text**
+    line = line.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    // italic *text*
+    line = line.replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '<em>$1</em>');
+    // inline code `text`
+    line = line.replace(/`([^`]+)`/g, '<code>$1</code>');
+
+    // restore stashed tags
+    line = line.replace(/\u0000(\d+)\u0000/g, (m, idx) => tokens[parseInt(idx, 10)]);
+    return line;
+  }
+
+  function formatText(raw) {
+    const links = [];
+    const fmt = (s) => inlineFormat(s, links);
+    const lines = escapeHtml(raw).split('\n');
+    let html = '';
+    let para = [];
+    const flush = () => {
+      if (para.length) {
+        html += '<p>' + para.map(fmt).join('<br>') + '</p>';
+        para = [];
+      }
+    };
+
+    let i = 0;
+    while (i < lines.length) {
+      const t = lines[i].trim();
+
+      if (t === '') { flush(); i++; continue; }
+
+      const heading = t.match(/^(#{1,3})\s+(.*)$/);
+      if (heading) {
+        flush();
+        const level = heading[1].length + 2; // h3-h5
+        html += `<h${level}>${fmt(heading[2])}</h${level}>`;
+        i++; continue;
+      }
+
+      if (t.startsWith('&gt;')) {
+        flush();
+        const quote = [];
+        while (i < lines.length && lines[i].trim().startsWith('&gt;')) {
+          quote.push(lines[i].trim().replace(/^&gt;\s?/, ''));
+          i++;
+        }
+        html += `<blockquote>${quote.map(fmt).join('<br>')}</blockquote>`;
+        continue;
+      }
+
+      if (/^[-*]\s+/.test(t)) {
+        flush();
+        const items = [];
+        while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+          items.push(lines[i].trim().replace(/^[-*]\s+/, ''));
+          i++;
+        }
+        html += '<ul>' + items.map(it => `<li>${fmt(it)}</li>`).join('') + '</ul>';
+        continue;
+      }
+
+      if (/^\d+\.\s+/.test(t)) {
+        flush();
+        const items = [];
+        while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+          items.push(lines[i].trim().replace(/^\d+\.\s+/, ''));
+          i++;
+        }
+        html += '<ol>' + items.map(it => `<li>${fmt(it)}</li>`).join('') + '</ol>';
+        continue;
+      }
+
+      para.push(lines[i]);
+      i++;
+    }
+    flush();
+
+    // dedupe links by URL, preserve first-seen order
+    const seen = new Set();
+    const dedupedLinks = [];
+    for (const l of links) {
+      if (!seen.has(l.url)) { seen.add(l.url); dedupedLinks.push(l); }
+    }
+
+    return { html, links: dedupedLinks };
+  }
+
+  function getHashCode() {
+    const h = window.location.hash.replace('#', '').trim();
+    return h ? h.toLowerCase() : null;
+  }
+
+  // Personal note index — private storage (shared=false), scoped to this browser/user.
+  // Lets someone see and manage every note *they* created, without exposing it to others.
+  async function getMyNotesIndex() {
+    try {
+      const result = await window.storage.get('my-notes-index', false);
+      if (result && result.value) return JSON.parse(result.value);
+    } catch (e) { /* no index yet */ }
+    return [];
+  }
+
+  async function saveMyNotesIndex(list) {
+    try {
+      await window.storage.set('my-notes-index', JSON.stringify(list.slice(0, 100)), false);
+    } catch (e) { /* best effort */ }
+  }
+
+  async function addToMyNotesIndex(entry) {
+    const list = await getMyNotesIndex();
+    list.unshift(entry);
+    await saveMyNotesIndex(list);
+  }
+
+  async function removeFromMyNotesIndex(code) {
+    const list = await getMyNotesIndex();
+    await saveMyNotesIndex(list.filter(n => n.code !== code));
+  }
+
+  function snippetOf(text) {
+    const clean = text.trim().replace(/\s+/g, ' ');
+    return clean.length > 140 ? clean.slice(0, 140) + '…' : clean;
+  }
+
+  function setDark(on) {
+    root.classList.toggle('dr-dark', on);
+    try { window.__dr_dark = on; } catch(e) {}
+  }
+
+  async function renderCreate() {
+    window.location.hash = '';
+    root.innerHTML = `
+      <div class="dr-wrap">
+        <div class="dr-brand"><div class="dr-brand-mark">drop<span>read</span></div></div>
+        <div class="dr-tagline">Paste a long message. Get a link anyone can open and actually read.</div>
+
+        <div class="dr-tabs">
+          <div class="dr-tab dr-tab-active" id="dr-tab-new">New note</div>
+          <div class="dr-tab" id="dr-tab-mine">My notes</div>
+        </div>
+
+        <div class="dr-card">
+          <textarea class="dr-input" id="dr-textarea" placeholder="Paste your long message here. Links and image URLs turn clickable automatically — you can also use **bold**, *italic*, - lists, and # headings."></textarea>
+          <div class="dr-meta-row">
+            <span id="dr-wordcount">0 words · ~1 min read</span>
+          </div>
+        </div>
+
+        <button class="dr-btn" id="dr-generate">Create shareable link</button>
+        <div class="dr-status" id="dr-status"></div>
+
+        <div class="dr-share-box" id="dr-share-box">
+          <div class="dr-share-label">Your link is ready</div>
+          <div class="dr-share-row">
+            <div class="dr-share-code" id="dr-share-code"></div>
+            <button class="dr-copy-btn" id="dr-copy-btn">Copy</button>
+          </div>
+        </div>
+
+        <div class="dr-divider">or open an existing one</div>
+        <div class="dr-code-entry">
+          <input type="text" id="dr-code-input" placeholder="paste code, e.g. h3x9q2" />
+          <button id="dr-open-btn">Open</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('dr-tab-mine').addEventListener('click', renderMyNotes);
+
+    const textarea = document.getElementById('dr-textarea');
+    const wordcount = document.getElementById('dr-wordcount');
+    const generateBtn = document.getElementById('dr-generate');
+    const status = document.getElementById('dr-status');
+    const shareBox = document.getElementById('dr-share-box');
+    const shareCode = document.getElementById('dr-share-code');
+    const copyBtn = document.getElementById('dr-copy-btn');
+    const codeInput = document.getElementById('dr-code-input');
+    const openBtn = document.getElementById('dr-open-btn');
+
+    textarea.addEventListener('input', () => {
+      const { words, mins } = estimateReadTime(textarea.value);
+      wordcount.textContent = `${words} word${words === 1 ? '' : 's'} · ~${mins} min read`;
+    });
+
+    generateBtn.addEventListener('click', async () => {
+      const text = textarea.value.trim();
+      if (!text) {
+        status.textContent = 'Paste some text first.';
+        return;
+      }
+      generateBtn.disabled = true;
+      status.textContent = 'Creating your link...';
+      const code = genCode();
+      const createdAt = Date.now();
+      try {
+        const result = await window.storage.set('paste:' + code, JSON.stringify({
+          text,
+          createdAt
+        }), true);
+        if (!result) throw new Error('no result');
+        const link = window.location.href.split('#')[0] + '#' + code;
+        shareCode.textContent = link;
+        shareBox.classList.add('dr-visible');
+        status.textContent = 'Saved. Share this link — anyone can open it, no login needed.';
+        await addToMyNotesIndex({
+          code,
+          createdAt,
+          snippet: snippetOf(text),
+          words: estimateReadTime(text).words
+        });
+      } catch (e) {
+        status.textContent = 'Something went wrong saving your paste. Try again.';
+      }
+      generateBtn.disabled = false;
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(shareCode.textContent);
+        copyBtn.textContent = 'Copied';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
+      } catch (e) {
+        copyBtn.textContent = 'Select & copy manually';
+      }
+    });
+
+    function tryOpen() {
+      const raw = codeInput.value.trim().toLowerCase().replace(/^#/, '');
+      const codeOnly = raw.includes('#') ? raw.split('#').pop() : raw;
+      if (!codeOnly) return;
+      window.location.hash = codeOnly;
+      renderReader(codeOnly);
+    }
+    openBtn.addEventListener('click', tryOpen);
+    codeInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryOpen(); });
+  }
+
+  async function renderMyNotes() {
+    root.innerHTML = `<div class="dr-wrap"><div class="dr-empty-hint">Loading your notes…</div></div>`;
+    const list = await getMyNotesIndex();
+
+    const itemsHtml = list.length
+      ? list.map(n => {
+          const dateStr = new Date(n.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+          return `
+            <div class="dr-note-item" data-code="${n.code}">
+              <div class="dr-note-snippet">${escapeHtml(n.snippet)}</div>
+              <div class="dr-note-meta-row">
+                <div class="dr-note-meta"><span>${n.words} words</span><span>${dateStr}</span></div>
+                <div class="dr-note-actions">
+                  <button class="dr-note-action-btn dr-copy-note" data-code="${n.code}">Copy link</button>
+                  <button class="dr-note-action-btn dr-danger dr-delete-note" data-code="${n.code}">Delete</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('')
+      : `<div class="dr-empty-hint">No notes yet. Create one and it'll show up here.</div>`;
+
+    root.innerHTML = `
+      <div class="dr-wrap">
+        <div class="dr-brand"><div class="dr-brand-mark">drop<span>read</span></div></div>
+        <div class="dr-tagline">Every note you've created on this device.</div>
+
+        <div class="dr-tabs">
+          <div class="dr-tab" id="dr-tab-new">New note</div>
+          <div class="dr-tab dr-tab-active" id="dr-tab-mine">My notes</div>
+        </div>
+
+        ${itemsHtml}
+      </div>
+    `;
+
+    document.getElementById('dr-tab-new').addEventListener('click', renderCreate);
+
+    root.querySelectorAll('.dr-note-item').forEach(item => {
+      item.addEventListener('click', (e) => {
+        if (e.target.closest('.dr-note-action-btn')) return;
+        const code = item.getAttribute('data-code');
+        window.location.hash = code;
+        renderReader(code);
+      });
+    });
+
+    root.querySelectorAll('.dr-copy-note').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const code = btn.getAttribute('data-code');
+        const link = window.location.href.split('#')[0] + '#' + code;
+        try {
+          await navigator.clipboard.writeText(link);
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = 'Copy link'; }, 1300);
+        } catch (err) { /* clipboard unavailable */ }
+      });
+    });
+
+    root.querySelectorAll('.dr-delete-note').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const code = btn.getAttribute('data-code');
+        btn.textContent = '…';
+        try { await window.storage.delete('paste:' + code, true); } catch (err) { /* already gone */ }
+        await removeFromMyNotesIndex(code);
+        renderMyNotes();
+      });
+    });
+  }
+
+  async function renderReader(code) {
+    root.innerHTML = `<div class="dr-wrap"><div class="dr-empty-hint">Loading paste…</div></div>`;
+    let data = null;
+    let notFound = false;
+    try {
+      const result = await window.storage.get('paste:' + code, true);
+      if (result && result.value) {
+        data = JSON.parse(result.value);
+      } else {
+        notFound = true;
+      }
+    } catch (e) {
+      notFound = true;
+    }
+
+    if (notFound || !data) {
+      root.innerHTML = `
+        <div class="dr-wrap">
+          <div class="dr-card dr-error">
+            <div class="dr-error-code">404</div>
+            <div>This paste doesn't exist, or the code was typed wrong.</div>
+          </div>
+          <button class="dr-btn dr-btn-ghost" id="dr-back-btn">Create a new paste</button>
+        </div>
+      `;
+      document.getElementById('dr-back-btn').addEventListener('click', renderCreate);
+      return;
+    }
+
+    const { words, mins } = estimateReadTime(data.text);
+    const dateStr = new Date(data.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    const { html: bodyHtml, links } = formatText(data.text);
+
+    function domainOf(url) {
+      try { return new URL(url).hostname.replace(/^www\./, ''); }
+      catch (e) { return url; }
+    }
+
+    const linksListHtml = links.length
+      ? links.map(l => `
+          <a class="dr-link-item" href="${l.url}" target="_blank" rel="noopener noreferrer nofollow">
+            <div class="dr-link-item-text">${l.text}</div>
+            <div class="dr-link-item-meta">
+              <span class="dr-link-item-tag">${l.type === 'image' ? 'Image' : 'Link'}</span>
+              <span>${escapeHtml(domainOf(l.url))}</span>
+            </div>
+          </a>
+        `).join('')
+      : `<div class="dr-links-empty">No links in this paste.</div>`;
+
+    root.innerHTML = `
+      <div class="dr-wrap">
+        <div class="dr-reader-toolbar">
+          <div class="dr-back" id="dr-back-link">&larr; New paste</div>
+          <div class="dr-toolbar-controls">
+            <div class="dr-icon-btn" id="dr-font-toggle" title="Larger text">A+</div>
+            <div class="dr-icon-btn" id="dr-dark-toggle" title="Dark mode">&#9789;</div>
+            <div class="dr-icon-btn" id="dr-tts-toggle" title="Read aloud">&#9654;</div>
+            <div class="dr-icon-btn" id="dr-links-toggle" title="Links in this paste" style="position:relative;">
+              &#128279;<span class="dr-badge" id="dr-links-badge" style="display:none;"></span>
+            </div>
+          </div>
+        </div>
+        <div class="dr-reader-card">
+          <div class="dr-reader-meta">
+            <span>${words} words</span>
+            <span>~${mins} min read</span>
+            <span>${dateStr}</span>
+          </div>
+          <div class="dr-reader-text" id="dr-reader-text">${bodyHtml}</div>
+        </div>
+      </div>
+
+      <div class="dr-links-backdrop" id="dr-links-backdrop"></div>
+      <div class="dr-links-panel" id="dr-links-panel">
+        <div class="dr-links-header">
+          <div class="dr-links-title">Links (${links.length})</div>
+          <div class="dr-links-close" id="dr-links-close">&#10005;</div>
+        </div>
+        <div class="dr-links-list">${linksListHtml}</div>
+      </div>
+    `;
+
+    document.getElementById('dr-back-link').addEventListener('click', renderCreate);
+
+    const linksPanel = document.getElementById('dr-links-panel');
+    const linksBackdrop = document.getElementById('dr-links-backdrop');
+    const linksToggle = document.getElementById('dr-links-toggle');
+    const linksBadge = document.getElementById('dr-links-badge');
+    const linksClose = document.getElementById('dr-links-close');
+
+    if (links.length) {
+      linksBadge.style.display = 'flex';
+      linksBadge.textContent = links.length > 9 ? '9+' : String(links.length);
+    }
+    const openLinksPanel = () => { linksPanel.classList.add('dr-open'); linksBackdrop.classList.add('dr-open'); };
+    const closeLinksPanel = () => { linksPanel.classList.remove('dr-open'); linksBackdrop.classList.remove('dr-open'); };
+    linksToggle.addEventListener('click', openLinksPanel);
+    linksClose.addEventListener('click', closeLinksPanel);
+    linksBackdrop.addEventListener('click', closeLinksPanel);
+
+    const readerText = document.getElementById('dr-reader-text');
+    const fontToggle = document.getElementById('dr-font-toggle');
+    fontToggle.addEventListener('click', () => {
+      readerText.classList.toggle('dr-large');
+      fontToggle.classList.toggle('dr-active');
+    });
+
+    const darkToggle = document.getElementById('dr-dark-toggle');
+    darkToggle.addEventListener('click', () => {
+      const isDark = root.classList.contains('dr-dark');
+      setDark(!isDark);
+      darkToggle.classList.toggle('dr-active');
+    });
+
+    const ttsToggle = document.getElementById('dr-tts-toggle');
+    let speaking = false;
+    ttsToggle.addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) {
+        ttsToggle.title = 'Not supported on this device';
+        return;
+      }
+      if (speaking) {
+        window.speechSynthesis.cancel();
+        speaking = false;
+        ttsToggle.classList.remove('dr-active');
+        ttsToggle.innerHTML = '&#9654;';
+      } else {
+        const utter = new SpeechSynthesisUtterance(data.text);
+        utter.onend = () => {
+          speaking = false;
+          ttsToggle.classList.remove('dr-active');
+          ttsToggle.innerHTML = '&#9654;';
+        };
+        window.speechSynthesis.speak(utter);
+        speaking = true;
+        ttsToggle.classList.add('dr-active');
+        ttsToggle.innerHTML = '&#9632;';
+      }
+    });
+
+    // reading progress bar
+    window.addEventListener('scroll', () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      progress.style.width = pct + '%';
+    });
+  }
+
+  function boot() {
+    const code = getHashCode();
+    if (code) {
+      renderReader(code);
+    } else {
+      renderCreate();
+    }
+  }
+
+  window.addEventListener('hashchange', boot);
+  boot();
+})();
+</script>
